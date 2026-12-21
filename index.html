@@ -1,0 +1,71 @@
+<html><body><meta charset="utf-8"><p></p><div align="left">
+ <span style="font-size:16">Selam</span>
+</div><div align="left">
+ <span style="font-size:20">Merhaba&nbsp;İlknur...</span>
+</div><div align="left">
+ <span style="font-size:16">Yarın&nbsp;bir&nbsp;şeyler&nbsp;yapmak&nbsp;ister&nbsp;misin?</span>
+</div><div align="left">
+ <span style="font-size:16">Bakalım&nbsp;neymiş</span>
+</div><div align="left">
+ <span style="font-size:16">Ufak&nbsp;bir&nbsp;ipucu</span>
+</div><div align="left">
+ <span style="font-size:20">Aklımda&nbsp;çok&nbsp;keyifli&nbsp;bir&nbsp;fikir&nbsp;var</span>
+</div><div align="left">
+ <span style="font-size:16">Biraz&nbsp;düşündüm,&nbsp;bence&nbsp;bayağı&nbsp;iyi&nbsp;vakit&nbsp;geçiririz.&nbsp;Hazır&nbsp;mısın?</span>
+</div><div align="left">
+ <span style="font-size:16">Göster&nbsp;bakalım</span>
+</div><div align="left">
+ <span style="font-size:16">Teklif</span>
+</div><div align="left">
+ <span style="font-size:20">Hani&nbsp;bilgisayarım&nbsp;burada&nbsp;yok&nbsp;demiştin&nbsp;ya...</span>
+</div><div align="left">
+ <span style="font-size:16">Yarın&nbsp;internet&nbsp;kafeye&nbsp;gidelim&nbsp;mi?</span>
+</div><div align="left">
+ <span style="font-size:16">Olur,&nbsp;gidelimBelki&nbsp;başka&nbsp;gün</span>
+</div><div align="left">
+ <span style="font-size:16">Anlaştık!</span>
+</div><div align="left">
+ <span style="font-size:20">Süper!</span>
+</div><div align="left">
+ <span style="font-size:16">Yarın&nbsp;saat&nbsp;kaçta&nbsp;çıkıyoruz?</span>
+</div><div align="left">
+ <span style="font-size:16">WhatsApp'tan&nbsp;Cevap&nbsp;Yaz</span>
+</div><div align="left">
+ <span style="font-size:16">&nbsp;const&nbsp;PHONE_NUMBER&nbsp;=&nbsp;'905315238042';</span>
+</div><div align="left">
+ <span style="font-size:16">&nbsp;const&nbsp;WA_MESSAGE&nbsp;=&nbsp;'Olur,&nbsp;yarın&nbsp;internet&nbsp;kafeye&nbsp;gidelim!&nbsp;Saat&nbsp;kaçta&nbsp;çıkıyoruz?';</span>
+</div><div align="left">
+ <span style="font-size:16">&nbsp;document.getElementById('waBtn').href&nbsp;=&nbsp;`https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(WA_MESSAGE)}`;</span>
+</div><div align="left">
+ <span style="font-size:16">&nbsp;function&nbsp;goToStep(num)&nbsp;{&nbsp;document.querySelectorAll('.step').forEach(el&nbsp;=&gt;&nbsp;el.classList.remove('active'));&nbsp;document.getElementById('step'&nbsp;+&nbsp;num).classList.add('active');&nbsp;}</span>
+</div><div align="left">
+ <span style="font-size:16">&nbsp;function&nbsp;maybeLater()&nbsp;{&nbsp;document.getElementById('note').textContent&nbsp;=&nbsp;'Peki,&nbsp;teklifim&nbsp;hep&nbsp;geçerli&nbsp;:)';&nbsp;}</span>
+</div><div align="left">
+ <span style="font-size:16">&nbsp;function&nbsp;accept()&nbsp;{&nbsp;document.querySelectorAll('.step').forEach(el&nbsp;=&gt;&nbsp;el.classList.remove('active'));&nbsp;document.getElementById('stepYes').classList.add('active');&nbsp;launchConfetti();&nbsp;}</span>
+</div><div align="left">
+ <span style="font-size:16">&nbsp;function&nbsp;launchConfetti()&nbsp;{</span>
+</div><div align="left">
+ <span style="font-size:16">&nbsp;const&nbsp;canvas&nbsp;=&nbsp;document.getElementById('confetti');&nbsp;const&nbsp;ctx&nbsp;=&nbsp;canvas.getContext('2d');</span>
+</div><div align="left">
+ <span style="font-size:16">&nbsp;canvas.width&nbsp;=&nbsp;window.innerWidth;&nbsp;canvas.height&nbsp;=&nbsp;window.innerHeight;</span>
+</div><div align="left">
+ <span style="font-size:16">&nbsp;const&nbsp;colors&nbsp;=&nbsp;['#60a5fa',&nbsp;'#f8f5f0',&nbsp;'#93c5fd',&nbsp;'#fcd34d',&nbsp;'#f472b6'];</span>
+</div><div align="left">
+ <span style="font-size:16">&nbsp;const&nbsp;pieces&nbsp;=&nbsp;Array.from({&nbsp;length:&nbsp;120&nbsp;},&nbsp;()&nbsp;=&gt;&nbsp;({&nbsp;x:&nbsp;Math.random()&nbsp;*&nbsp;canvas.width,&nbsp;y:&nbsp;-20&nbsp;-&nbsp;Math.random()&nbsp;*&nbsp;canvas.height&nbsp;*&nbsp;0.4,&nbsp;r:&nbsp;Math.random()&nbsp;*&nbsp;6&nbsp;+&nbsp;3,&nbsp;color:&nbsp;colors[Math.floor(Math.random()&nbsp;*&nbsp;colors.length)],&nbsp;speedY:&nbsp;Math.random()&nbsp;*&nbsp;3&nbsp;+&nbsp;2,&nbsp;speedX:&nbsp;Math.random()&nbsp;*&nbsp;2&nbsp;-&nbsp;1&nbsp;}));</span>
+</div><div align="left">
+ <span style="font-size:16">&nbsp;let&nbsp;frame&nbsp;=&nbsp;0;</span>
+</div><div align="left">
+ <span style="font-size:16">&nbsp;function&nbsp;draw()&nbsp;{</span>
+</div><div align="left">
+ <span style="font-size:16">&nbsp;ctx.clearRect(0,&nbsp;0,&nbsp;canvas.width,&nbsp;canvas.height);</span>
+</div><div align="left">
+ <span style="font-size:16">&nbsp;pieces.forEach(p&nbsp;=&gt;&nbsp;{&nbsp;ctx.beginPath();&nbsp;ctx.arc(p.x,&nbsp;p.y,&nbsp;p.r,&nbsp;0,&nbsp;Math.PI&nbsp;*&nbsp;2);&nbsp;ctx.fillStyle&nbsp;=&nbsp;p.color;&nbsp;ctx.fill();&nbsp;p.y&nbsp;+=&nbsp;p.speedY;&nbsp;p.x&nbsp;+=&nbsp;p.speedX;&nbsp;});</span>
+</div><div align="left">
+ <span style="font-size:16">&nbsp;frame++;&nbsp;if&nbsp;(frame&nbsp;&lt;&nbsp;180)&nbsp;requestAnimationFrame(draw);&nbsp;else&nbsp;ctx.clearRect(0,&nbsp;0,&nbsp;canvas.width,&nbsp;canvas.height);</span>
+</div><div align="left">
+ <span style="font-size:16">&nbsp;}</span>
+</div><div align="left">
+ <span style="font-size:16">&nbsp;draw();</span>
+</div><div align="left">
+ <span style="font-size:16">&nbsp;}</span>
+</div><br><p></p></body></html>
